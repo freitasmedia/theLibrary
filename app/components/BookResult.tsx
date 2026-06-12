@@ -1,5 +1,6 @@
 import { OpenLibraryResponse } from "../models/OpenLibraryResponse";
 import Image from "next/image";
+import { AddToFavoritesButton } from "./AddToFavoritesButton";
 
 type BookResultProps = {
   query: string;
@@ -37,6 +38,7 @@ export const BookResult = async ({ query }: BookResultProps) => {
               {b.author_name?.join(", ")}
             </p>
             <p className="text-xs text-gray-500">{b.first_publish_year}</p>
+            <AddToFavoritesButton book={b} />
           </div>
         ))}
       </div>
