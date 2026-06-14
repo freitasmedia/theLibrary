@@ -1,16 +1,29 @@
 import { OpenLibraryResponse } from "../models/OpenLibraryResponse";
 import Image from "next/image";
 import { AddToFavoritesButton } from "./AddToFavoritesButton";
+import { Pagination } from "./Pagination";
 
 type BookResultProps = {
-  query: string;
+  q: string;
+  page: number;
 };
 
-export const BookResult = async ({ query }: BookResultProps) => {
+export const BookResult = async ({ q, page }: BookResultProps) => {
+  const limit = 12;
+  const offset = (page - 1) * limit;
+
   const response = await fetch(
-    `https://openlibrary.org/search.json?q=${query}`,
+    `https://openlibrary.org/search.json?q=${q}&limit=${limit}&offset=${offset}`,
   );
   const data: OpenLibraryResponse = await response.json();
+
+  if (!data.docs.length) {
+    return (
+      <div className="p-6 text-center text-gray-700">
+        Inga böcker hittades för "{q}".
+      </div>
+    );
+  }
 
   return (
     <>
@@ -41,6 +54,10 @@ export const BookResult = async ({ query }: BookResultProps) => {
             <AddToFavoritesButton book={b} />
           </div>
         ))}
+      </div>
+
+      <div className="flex justify-center py-4">
+        <Pagination numberOfBooks={data.numFound} q={q} page={page} />
       </div>
     </>
   );
