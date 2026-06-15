@@ -31,7 +31,12 @@ export const BookResult = async ({ q, page }: BookResultProps) => {
       </div>
 
       <div className="flex justify-center py-4">
-        <Pagination numberOfBooks={data.numFound} q={q} page={page} />
+        <Pagination
+          numberOfBooks={data.numFound}
+          q={q}
+          page={page}
+          pathname="/books"
+        />
       </div>
     </>
   );

@@ -2,17 +2,23 @@ import Link from "next/link";
 
 type PaginationProps = {
   numberOfBooks: number;
-  q: string;
+  q?: string;
   page: number;
+  pathname: string;
 };
 
-export const Pagination = ({ numberOfBooks, q, page }: PaginationProps) => {
+export const Pagination = ({
+  numberOfBooks,
+  q,
+  page,
+  pathname,
+}: PaginationProps) => {
   const numberOfPages = Math.ceil((numberOfBooks ?? 0) / 12);
 
   return (
     <div className="flex items-center gap-4 text-sm text-gray-700">
       {page > 1 && (
-        <Link href={{ pathname: "/books", query: { q, page: page - 1 } }}>
+        <Link href={{ pathname, query: { q, page: page - 1 } }}>
           Föregående
         </Link>
       )}
@@ -22,9 +28,7 @@ export const Pagination = ({ numberOfBooks, q, page }: PaginationProps) => {
       </span>
 
       {page < numberOfPages && (
-        <Link href={{ pathname: "/books", query: { q, page: page + 1 } }}>
-          Nästa
-        </Link>
+        <Link href={{ pathname, query: { q, page: page + 1 } }}>Nästa</Link>
       )}
     </div>
   );
