@@ -9,7 +9,7 @@ type FavoriteButtonProps = {
   book: OpenLibraryBook;
 };
 
-export function AddToListButton({ book }: FavoriteButtonProps) {
+export function AddToListBtn({ book }: FavoriteButtonProps) {
   const [toast, setToast] = useState<{
     message: string;
     type: "success" | "error";

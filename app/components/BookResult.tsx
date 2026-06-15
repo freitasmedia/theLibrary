@@ -1,7 +1,7 @@
 import { Pagination } from "./Pagination";
 import { fetchBooks } from "../lib/fetchBooks";
 import { BookCard } from "./BookCard";
-import { AddToListButton } from "./AddToListButton";
+import { AddToListBtn } from "./AddToListBtn";
 
 type BookResultProps = {
   q: string;
@@ -22,11 +22,7 @@ export const BookResult = async ({ q, page }: BookResultProps) => {
     <>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-4">
         {data.docs.map((b) => (
-          <BookCard
-            key={b.key}
-            book={b}
-            actions={<AddToListButton book={b} />}
-          />
+          <BookCard key={b.key} book={b} actions={<AddToListBtn book={b} />} />
         ))}
       </div>
 

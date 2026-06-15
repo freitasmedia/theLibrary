@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { OpenLibraryBook } from "../models/OpenLibraryBook";
 import { ReactNode } from "react";
+import { ReadingListBook } from "../schemas/readingListBookSchema";
 
 type BookCardProps = {
-  book: OpenLibraryBook;
+  book: OpenLibraryBook | ReadingListBook;
   actions?: ReactNode;
 };
 

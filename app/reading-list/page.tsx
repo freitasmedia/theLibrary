@@ -1,7 +1,11 @@
 import { BookCard } from "../components/BookCard";
 import { Pagination } from "../components/Pagination";
+import { RemoveFromListBtn } from "../components/RemoveFromListBtn";
 import { connectDB } from "../lib/db";
-import { readingListBook } from "../schemas/readingListBookSchema";
+import {
+  readingListBook,
+  ReadingListBook,
+} from "../schemas/readingListBookSchema";
 
 type ReadingListProps = {
   searchParams: Promise<{
@@ -22,7 +26,8 @@ export default async function ReadingList({ searchParams }: ReadingListProps) {
   const books = await readingListBook
     .find()
     .skip((pageNumber - 1) * pageSize)
-    .limit(pageSize);
+    .limit(pageSize)
+    .lean<ReadingListBook[]>();
 
   return (
     <>
@@ -30,7 +35,11 @@ export default async function ReadingList({ searchParams }: ReadingListProps) {
         <h1 className="mb-8 text-3xl font-bold text-center">My reading List</h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {books.map((b) => (
-            <BookCard key={b._id.toString()} book={b} />
+            <BookCard
+              key={b.key}
+              book={b}
+              actions={<RemoveFromListBtn bookKey={b.key} />}
+            />
           ))}
         </div>
 
