@@ -12,7 +12,10 @@ export async function addToList(book: OpenLibraryBook) {
 
   const existing = await readingListBook.findOne({ key: book.key });
   if (existing) {
-    return;
+    return {
+      success: false,
+      message: book.title + " is already in your reading list.",
+    };
   }
 
   const safeBook = {
@@ -24,4 +27,9 @@ export async function addToList(book: OpenLibraryBook) {
   };
 
   await readingListBook.create(safeBook);
+
+  return {
+    success: true,
+    message: safeBook.title + " was added to your reading list!",
+  };
 }
