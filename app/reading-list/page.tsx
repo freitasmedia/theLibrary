@@ -2,17 +2,17 @@ import { connectDB } from "../lib/db";
 import { readingListBook } from "../schemas/readingListBookSchema";
 import Image from "next/image";
 
-export default async function Favorites() {
+export default async function ReadingList() {
   await connectDB();
 
-  const favorites = await readingListBook.find();
+  const ReadingList = await readingListBook.find();
 
   return (
     <>
       <div>
         <h1 className="mb-8 text-3xl font-bold text-center">My reading List</h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {favorites.map((b) => (
+          {ReadingList.map((b) => (
             <div
               key={b._id}
               className="border border-mist-500 rounded p-3 flex flex-col items-center shadow-lg hover:shadow-xl transition-shadow duration-300"

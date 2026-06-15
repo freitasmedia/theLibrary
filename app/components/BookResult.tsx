@@ -1,7 +1,7 @@
-import { OpenLibraryResponse } from "../models/OpenLibraryResponse";
-import Image from "next/image";
-import { AddToListButton } from "./AddToListButton";
 import { Pagination } from "./Pagination";
+import { fetchBooks } from "../lib/fetchBooks";
+import { BookCard } from "./BookCard";
+import { AddToListButton } from "./AddToListButton";
 
 type BookResultProps = {
   q: string;
@@ -9,14 +9,7 @@ type BookResultProps = {
 };
 
 export const BookResult = async ({ q, page }: BookResultProps) => {
-  const limit = 12;
-  const offset = (page - 1) * limit;
-
-  const response = await fetch(
-    `https://openlibrary.org/search.json?q=${q}&limit=${limit}&offset=${offset}`,
-  );
-  const data: OpenLibraryResponse = await response.json();
-
+  const data = await fetchBooks(q, page);
   if (!data.docs.length) {
     return (
       <div className="p-6 text-center text-gray-700">
@@ -29,30 +22,11 @@ export const BookResult = async ({ q, page }: BookResultProps) => {
     <>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-4">
         {data.docs.map((b) => (
-          <div
+          <BookCard
             key={b.key}
-            className="border border-mist-500 rounded p-3 flex flex-col items-center shadow-lg hover:shadow-xl transition-shadow duration-300"
-          >
-            <Image
-              src={
-                b.cover_i
-                  ? `https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`
-                  : "/fallback.png"
-              }
-              alt={b.title}
-              width={150}
-              height={150}
-              className="mx-auto rounded shadow-sm"
-            />
-            <h2 className="mt-2 text-center font-semibold line-clamp-2">
-              {b.title}
-            </h2>
-            <p className="text-center text-sm text-gray-600 line-clamp-2">
-              {b.author_name?.join(", ")}
-            </p>
-            <p className="text-xs text-gray-500">{b.first_publish_year}</p>
-            <AddToListButton book={b} />
-          </div>
+            book={b}
+            actions={<AddToListButton book={b} />}
+          />
         ))}
       </div>
 
