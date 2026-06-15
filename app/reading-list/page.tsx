@@ -1,11 +1,11 @@
 import { connectDB } from "../lib/db";
-import { FavoriteBook } from "../schemas/favoriteBookSchema";
+import { readingListBook } from "../schemas/readingListBookSchema";
 import Image from "next/image";
 
 export default async function Favorites() {
   await connectDB();
 
-  const favorites = await FavoriteBook.find();
+  const favorites = await readingListBook.find();
 
   return (
     <>

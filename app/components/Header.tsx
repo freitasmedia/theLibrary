@@ -19,9 +19,9 @@ export default function Header() {
               </Link>
             </li>
             <li>
-              <Link href="/favorites" className="flex items-center gap-1">
+              <Link href="/reading-list" className="flex items-center gap-1">
                 <Bookmark size={18} />
-                Favorites
+                Reading list
               </Link>
             </li>
           </ul>
