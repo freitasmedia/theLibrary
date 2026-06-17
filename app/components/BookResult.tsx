@@ -14,7 +14,7 @@ export const BookResult = async ({ q, page }: BookResultProps) => {
     if (!data.docs.length) {
       return (
         <div className="p-6 text-center text-gray-700">
-          Inga böcker hittades för "{q}".
+          No books where found with "{q}".
         </div>
       );
     }
@@ -44,7 +44,7 @@ export const BookResult = async ({ q, page }: BookResultProps) => {
   } catch (error) {
     return (
       <div className="p-6 text-center text-red-500">
-        Det gick inte att hämta böcker just nu. Försök igen om en liten stund.
+        Unable to fetch your books right now. Please try again.
       </div>
     );
   }

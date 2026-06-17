@@ -19,7 +19,7 @@ export function BookCard({ book, actions }: BookCardProps) {
         src={coverSrc}
         alt={book.title}
         width={150}
-        height={150}
+        height={220}
         className="mx-auto rounded shadow-sm"
       />
       <h2 className="mt-2 text-center font-semibold line-clamp-2">
