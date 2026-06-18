@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { BookResult } from "@/app/components/BookResult";
 import { House } from "lucide-react";
 import Link from "next/link";
+import { BookResultSkeleton } from "../components/BookResultSkeleton";
 import { SearchBook } from "../components/SearchBook";
 
 type BooksPageProps = {
@@ -25,7 +27,9 @@ export default async function Books({ searchParams }: BooksPageProps) {
         Search for more books and add them to your reading list
       </h3>
       <SearchBook />
-      <BookResult q={q} page={pageNumber} />
+      <Suspense fallback={<BookResultSkeleton />}>
+        <BookResult q={q} page={pageNumber} />
+      </Suspense>
     </>
   );
 }

@@ -28,7 +28,7 @@ export function AddToListBtn({ book }: FavoriteButtonProps) {
       }
     } catch (error) {
       setToast({
-        message: "Something wnet wrong. Please try again.",
+        message: "Something went wrong. Please try again.",
         type: "error",
       });
     }
