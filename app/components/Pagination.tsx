@@ -19,16 +19,16 @@ export const Pagination = ({
     <div className="flex items-center gap-4 text-sm text-gray-700">
       {page > 1 && (
         <Link href={{ pathname, query: { q, page: page - 1 } }}>
-          Föregående
+          ← Previous
         </Link>
       )}
 
       <span>
-        Sida {page} av {numberOfPages}
+        Page {page} of {numberOfPages}
       </span>
 
       {page < numberOfPages && (
-        <Link href={{ pathname, query: { q, page: page + 1 } }}>Nästa</Link>
+        <Link href={{ pathname, query: { q, page: page + 1 } }}>Next →</Link>
       )}
     </div>
   );
